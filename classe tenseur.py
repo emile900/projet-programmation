@@ -90,4 +90,19 @@ class Tenseur :
         #4 Appeler _backward() sur chaque tenseur
         pass
 
+def tri_topo(tenseur): #tri topologique de l'arbre des variables précédants le tenseur
+    visited = set()
+    topo_order = []
+    def dfs(t): #parcours en profondeur de l'arbre O(|S|+|A|)
+        if t not in visited:
+            visited.add(t)
+            for parent in t.graph[1]:
+                dfs(parent)
+            topo_order.append(t)   
+    dfs(tenseur)
+    return topo_order
+
+def transpose(tenseur):
+    return Tenseur(np.transpose(tenseur.data))
+
 print(Tenseur([1,2,3])**2)
