@@ -49,9 +49,9 @@ class Tenseur :
             out.graph = ("mul", (self, other))
             def _backward():
                 if self.require_grad:
-                    self.grad += other.data*out.grad
+                    self.grad += other.data*out.grad # += np.matmul(out.grad,transpose(other))
                 if other.require_grad:
-                    other.grad += self.data*out.grad
+                    other.grad += self.data*out.grad  #+= np.matmul(transpose(self),out.grad)
         else:
             out = Tenseur(self.data * other, require_grad=self.require_grad)
             out.graph = ("mul", (self,))
