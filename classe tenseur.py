@@ -283,10 +283,11 @@ def f(x):
     return x**2 + 3 * x + 5
 
 
-x = np.array([1.0, 2.0, 3.0], dtype=np.float32)
-eps = 1e-6
-diff_num = differentiation_numerique(f, x, eps)
-diff_auto = auto_grad(f, x, require_grad=True)[1]
-print("Différence numérique :", diff_num)
-print("Différence auto-différentiation :", diff_auto)
-print("Différence entre les deux méthodes :", np.abs(diff_num - diff_auto))
+if __name__ == "__main__":
+    x = np.array([1.0, 2.0, 3.0], dtype=np.float32)
+    eps = 1e-6
+    diff_num = differentiation_numerique(f, x, eps)
+    diff_auto = auto_grad(f, x, require_grad=True)[1]
+    print("Différence numérique :", diff_num)
+    print("Différence auto-différentiation :", diff_auto)
+    print("Différence entre les deux méthodes :", np.abs(diff_num-diff_auto))
