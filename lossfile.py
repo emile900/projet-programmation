@@ -1,7 +1,7 @@
 import numpy as np
 from tenseurfile import Tenseur 
 class Loss:
-    def __call__(self, prediction, cible):
+    def __call__(self, prediction, cible): # passe les 2 arguments à forward au lieu de faire : critere.forward(prediction,cible)
         return self.forward(prediction,cible)
 
 class MSELoss(Loss): #erreur quadratique moyenne formule : (1/n) * sommme((prediction - cible)^2)
