@@ -9,6 +9,7 @@ class Tenseur:
         self._backward = lambda: None
         self.operation = operation  # str
         self.parents = set(parents) if parents is not None else set()  # set[Tenseur]
+        self.size = self.data.size #nb d'éléments dans le tenseur
 
     @property
     def shape(self):
