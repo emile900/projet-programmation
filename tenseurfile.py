@@ -9,7 +9,7 @@ class Tenseur:
         self._backward = lambda: None
         self.operation = operation  # str
         self.parents = set(parents) if parents is not None else set()  # set[Tenseur]
-        self.size = self.data.size #nb d'éléments dans le tenseur
+        
 
     @property
     def shape(self):
@@ -154,6 +154,33 @@ class Tenseur:
         out._backward = _backward
         return out
 
+     def mean(self):
+        out = Tenseur(self.data.mean(), dtype=np.float32),require_grad=self.require_grad, operation="sum_element",parents={self})
+        def _backward():
+            if self.require_grad:
+                self.grad += np.ones_like(self.data) * out.grad
+
+        out._backward = _backward
+        return out
+
+    def mean(self):
+        n = np.float32(self.data.size)
+        out = Tenseur(
+            np.array(self.data.mean(), dtype=np.float32),
+            require_grad=self.require_grad,
+            operation="mean",
+            parents={self},
+        )
+
+        def _backward():
+            if self.require_grad:
+                grad_self = np.ones_like(self.data, dtype=np.float32) / n
+                self.grad += unbroadcast(grad_self * out.grad, self.shape)
+
+        out._backward = _backward
+        return out
+
+
     def relu(self):
         out = Tenseur(
             np.maximum(0, self.data),
@@ -168,6 +195,11 @@ class Tenseur:
 
         out._backward = _backward
         return out
+
+
+  
+        
+        
 
     def tanh(self):
         values = np.tanh(self.data).astype(np.float32)
@@ -292,3 +324,4 @@ if __name__ == "__main__":
     print("Différence numérique :", diff_num)
     print("Différence auto-différentiation :", diff_auto)
     print("Différence entre les deux méthodes :", np.abs(diff_num-diff_auto))
+
