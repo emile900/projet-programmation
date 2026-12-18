@@ -1,4 +1,5 @@
- 
+import numpy as np
+from tenseurfile import Tenseur 
 class Loss:
     def __call__(self, prediction, cible):
         return self.forward(prediction,cible)
