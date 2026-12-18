@@ -154,7 +154,7 @@ class Tenseur:
         out._backward = _backward
         return out
 
-     def mean(self):
+     def mean(self):  #Nouveau 1er 
         out = Tenseur(self.data.mean(), dtype=np.float32),require_grad=self.require_grad, operation="sum_element",parents={self})
         def _backward():
             if self.require_grad:
@@ -163,7 +163,7 @@ class Tenseur:
         out._backward = _backward
         return out
 
-    def mean(self):
+    def mean(self): #Nouveau 1er pour le fichier Loosfile.py
         n = np.float32(self.data.size)
         out = Tenseur(
             np.array(self.data.mean(), dtype=np.float32),
